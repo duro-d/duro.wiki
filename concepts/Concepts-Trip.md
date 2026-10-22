@@ -43,36 +43,44 @@
 
 ## Псевдокод вызовов
 
-Псевдокод показывает смысл операций. Точные сигнатуры SDK ещё не выбраны.
+Псевдокод на JavaScript показывает смысл операций. Точные сигнатуры SDK ещё не выбраны.
 
-```text
-create("TripPlan", "trip/main", input={budget: 1000},
-       request_id="create-main")
-→ revision=0
+```javascript
+await create("TripPlan", "trip/main", {
+    input: { budget: 1000 }, request_id: "create-main",
+});
+// → revision=0
 
-invoke("trip/main", AddExpense("train", 200),
-       request_id="add-train", expected_revision=0)
-→ revision=1
+await invoke("trip/main", AddExpense("train", 200), {
+    request_id: "add-train", expected_revision: 0,
+});
+// → revision=1
 
-invoke("trip/main", AddExpense("hotel", 500),
-       request_id="add-hotel", expected_revision=1)
-→ revision=2
+await invoke("trip/main", AddExpense("hotel", 500), {
+    request_id: "add-hotel", expected_revision: 1,
+});
+// → revision=2
 
-fork(source_object_id="trip/main", source_revision=2,
-     target_object_id="trip/alternate", request_id="fork-alternate")
-→ object_id="trip/alternate", revision=0
+await fork({
+    source_object_id: "trip/main", source_revision: 2,
+    target_object_id: "trip/alternate", request_id: "fork-alternate",
+});
+// → object_id="trip/alternate", revision=0
 
-invoke("trip/main", AddExpense("activity", 100),
-       request_id="main-activity", expected_revision=2)
-→ revision=3
+await invoke("trip/main", AddExpense("activity", 100), {
+    request_id: "main-activity", expected_revision: 2,
+});
+// → revision=3
 
-invoke("trip/alternate", ReplaceExpensePrice("hotel", 350),
-       request_id="alternate-hotel", expected_revision=0)
-→ revision=1
+await invoke("trip/alternate", ReplaceExpensePrice("hotel", 350), {
+    request_id: "alternate-hotel", expected_revision: 0,
+});
+// → revision=1
 
-invoke("trip/alternate", AddExpense("activity", 100),
-       request_id="alternate-activity", expected_revision=1)
-→ revision=2
+await invoke("trip/alternate", AddExpense("activity", 100), {
+    request_id: "alternate-activity", expected_revision: 1,
+});
+// → revision=2
 ```
 
 Для сравнения приложение читает обе версии и рассчитывает стоимость. Выбор варианта остаётся за пользователем.

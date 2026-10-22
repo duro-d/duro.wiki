@@ -18,23 +18,29 @@ storage.delete(key)    -> подготовить удаление ключа
 
 Значения должны иметь сохраняемое представление. Точный формат и лимиты ещё не выбраны. Изменение локальной переменной или значения, полученного через `get`, не заменяет `put`.
 
-Эскиз метода объекта:
+Эскиз метода объекта на JavaScript:
 
-```text
-addExpense(ctx, expense):
-    budget = ctx.storage.get("budget")
-    expenses = ctx.storage.get("expenses")
+```javascript
+function addExpense(ctx, expense) {
+    const budget = ctx.storage.get("budget");
+    const expenses = ctx.storage.get("expenses");
 
-    if expense.id уже есть:
-        отказ "Позиция уже существует"
+    if (Object.hasOwn(expenses, expense.id)) {
+        throw new Error("Позиция уже существует");
+    }
 
-    if сумма(expenses) + expense.amount > budget:
-        отказ "Превышен бюджет"
+    const total = Object.values(expenses)
+        .reduce((sum, item) => sum + item.amount, 0);
 
-    expenses[expense.id] = expense
-    ctx.storage.put("expenses", expenses)
+    if (total + expense.amount > budget) {
+        throw new Error("Превышен бюджет");
+    }
 
-    return {total: сумма(expenses)}
+    expenses[expense.id] = expense;
+    ctx.storage.put("expenses", expenses);
+
+    return { total: total + expense.amount };
+}
 ```
 
 Метод выбирает, что прочитать и сохранить. В примере разработчик записывает целиком значение ключа `expenses`. Duro не обязана выделять из него отдельное предметное событие или вычислять разницу между полями.

@@ -2,6 +2,8 @@
 
 Историческое чтение, создание ветки и откат используют выбранную ревизию данных, но меняют разные вещи.
 
+Примеры используют синтаксис JavaScript; сигнатуры SDK предварительные.
+
 | Операция | ID объекта | Что происходит с текущими данными |
 | --- | --- | --- |
 | `read(revision)` | Исходный | Возвращается прошлое содержимое хранилища; текущая версия сохраняется |
@@ -16,9 +18,9 @@
 
 Просмотр истории возвращает группы изменений:
 
-```text
-history(object_id, after_revision=0)
-→ [{revision=1, changes=[...]}, {revision=2, changes=[...]}, ...]
+```javascript
+await history(object_id, { after_revision: 0 });
+// → [{ revision: 1, changes: [...] }, { revision: 2, changes: [...] }, ...]
 ```
 
 Журнал описывает то, что записано через `storage`. Он не восстанавливает причину операции, автора или внешние сведения, если приложение их не сохранило.
@@ -35,14 +37,14 @@ history(object_id, after_revision=0)
 
 ## Ветка
 
-```text
-fork(
-    source_object_id="trip/main",
-    source_revision=2,
-    target_object_id="trip/alternate",
-    request_id="fork-alternate"
-)
-→ {object_id="trip/alternate", revision=0}
+```javascript
+await fork({
+    source_object_id: "trip/main",
+    source_revision: 2,
+    target_object_id: "trip/alternate",
+    request_id: "fork-alternate",
+});
+// → { object_id: "trip/alternate", revision: 0 }
 ```
 
 Duro восстанавливает указанное содержимое хранилища. Новый объект получает эти данные, тот же тип и версию кода, а также происхождение `origin`. Собственная нумерация начинается с `0`.
@@ -57,14 +59,14 @@ Duro восстанавливает указанное содержимое хр
 
 Для отката предлагаем операцию:
 
-```text
-restore(
-    object_id="trip/main",
-    source_revision=2,
-    expected_revision=3,
-    request_id="restore-main"
-)
-→ {object_id="trip/main", revision=4}
+```javascript
+await restore({
+    object_id: "trip/main",
+    source_revision: 2,
+    expected_revision: 3,
+    request_id: "restore-main",
+});
+// → { object_id: "trip/main", revision: 4 }
 ```
 
 Duro берёт полный набор пользовательских данных выбранной версии и принимает его как новое изменение. Ключи, появившиеся позже, также должны исчезнуть из текущего содержимого. Прежние ревизии остаются доступными в пределах принятой политики хранения.

@@ -17,15 +17,15 @@ Storage API предоставляет транзакционное строго
 
 Пусть в storage уже сохранено `total = 0`. Два варианта изменения дают разные результаты после выгрузки:
 
-```text
-# Вариант A: меняется только поле экземпляра
-this.total = 200
-# Новый экземпляр прочитает из storage прежнее значение 0.
+```javascript
+// Вариант A: меняется только поле экземпляра
+this.total = 200;
+// Новый экземпляр прочитает из storage прежнее значение 0.
 
-# Вариант B: приложение сохраняет значение
-await storage.put("total", 200)
-# После подтверждения записи и выгрузки экземпляра:
-total = await storage.get("total")   # 200
+// Вариант B: приложение сохраняет значение
+await storage.put("total", 200);
+// После подтверждения записи и выгрузки экземпляра:
+const total = await storage.get("total"); // 200
 ```
 
 `storage` здесь означает хранилище одного DO. Код показывает два независимых запуска с одинаковыми начальными данными. Загрузка полей из storage при создании экземпляра остаётся задачей приложения.
@@ -46,23 +46,29 @@ SQLite работает как библиотека в том же потоке,
 
 ## Добавление расхода с проверкой бюджета
 
-В одном объекте можно проверить общий бюджет и сохранить расход в транзакции. Псевдокод ниже использует синхронные SQL-запросы: `SQL(...)` означает вызов `storage.sql.exec(...)`. Таблица `plan` содержит одну запись с бюджетом, а `expenses` хранит расходы объекта. Для отката при исключении используется `transactionSync` [[5]](#source-5).
+В одном объекте можно проверить общий бюджет и сохранить расход в транзакции. В примере на JavaScript используются синхронные SQL-запросы: `SQL(...)` вызывает `storage.sql.exec(...)`. Таблица `plan` содержит одну запись с бюджетом, а `expenses` хранит расходы объекта. Для отката при исключении используется `transactionSync` [[5]](#source-5).
 
-```text
-addExpense(id, amount):
-    require amount >= 0
+```javascript
+function addExpense(id, amount) {
+    if (!(amount >= 0)) {
+        throw new Error("InvalidAmount");
+    }
+
+    const SQL = (query, ...params) => storage.sql.exec(query, ...params);
 
     return storage.transactionSync(() => {
-        budget = SQL("SELECT budget FROM plan").one().budget
-        total = SQL("SELECT COALESCE(SUM(amount), 0) AS total FROM expenses")
-                    .one().total
+        const budget = SQL("SELECT budget FROM plan").one().budget;
+        const total = SQL("SELECT COALESCE(SUM(amount), 0) AS total FROM expenses")
+            .one().total;
 
-        if total + amount > budget:
-            throw BudgetExceeded
+        if (total + amount > budget) {
+            throw new Error("BudgetExceeded");
+        }
 
-        SQL("INSERT INTO expenses (id, amount) VALUES (?, ?)", id, amount)
-        return {total: total + amount}
-    })
+        SQL("INSERT INTO expenses (id, amount) VALUES (?, ?)", id, amount);
+        return { total: total + amount };
+    });
+}
 ```
 
 При бюджете `1000` и начальной сумме расходов `700` последовательные вызовы дадут такой результат. Суммы целые, в условных единицах; ID новых расходов ещё не заняты.

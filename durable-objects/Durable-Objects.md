@@ -21,10 +21,10 @@ flowchart LR
 
 Worker направляет запрос к нужному плану. Например:
 
-```text
-plan = PLANS.getByName("trip/42")
-await plan.addExpense("train", 200)
-summary = await plan.getSummary()
+```javascript
+const plan = PLANS.getByName("trip/42");
+await plan.addExpense("train", 200);
+const summary = await plan.getSummary();
 ```
 
 Здесь `getByName` возвращает ссылку на объект, а `addExpense` и `getSummary` реализует разработчик приложения. Число `200` обозначает расход в условных единицах. Подробнее о вызовах через Worker на странице [модели объекта](https://github.com/duro-d/duro/wiki/Durable-Objects-Model).

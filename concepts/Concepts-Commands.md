@@ -51,14 +51,16 @@ Duro связывает завершённый результат с видом 
 
 Проверка сохранённого результата предшествует проверке ожидаемой ревизии. Иначе успешная команда после потери ответа могла бы превратиться в конфликт при повторе.
 
-```text
-invoke("trip/main", AddExpense("activity", 100),
-       request_id="main-activity", expected_revision=2)
-→ записи зафиксированы как revision=3; ответ потерян
+```javascript
+await invoke("trip/main", AddExpense("activity", 100), {
+    request_id: "main-activity", expected_revision: 2,
+});
+// → записи зафиксированы как revision=3; ответ потерян
 
-invoke("trip/main", AddExpense("activity", 100),
-       request_id="main-activity", expected_revision=2)
-→ прежний ответ с revision=3; новых записей нет
+await invoke("trip/main", AddExpense("activity", 100), {
+    request_id: "main-activity", expected_revision: 2,
+});
+// → прежний ответ с revision=3; новых записей нет
 ```
 
 Результат описывает исходную команду. Текущие данные могли измениться после неё; для них нужен отдельный запрос чтения.

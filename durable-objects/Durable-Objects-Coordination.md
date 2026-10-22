@@ -8,12 +8,14 @@
 
 Пусть в storage есть заявка со статусом `pending`. Такой обработчик может отправить её дважды:
 
-```text
-process(id):
-    item = await storage.get(id)
-    if item.status == "pending":
-        result = await sendToExternalService(id)
-        await storage.put(id, {status: "done", result: result})
+```javascript
+async function process(id) {
+    const item = await storage.get(id);
+    if (item.status === "pending") {
+        const result = await sendToExternalService(id);
+        await storage.put(id, { status: "done", result });
+    }
+}
 ```
 
 `sendToExternalService` здесь означает HTTP-вызов приложения. Во время его ожидания другой запрос может прочитать прежний статус:
