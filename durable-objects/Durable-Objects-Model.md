@@ -74,7 +74,7 @@ stateDiagram-v2
 
 WebSocket Hibernation API позволяет выгрузить экземпляр и сохранить клиентские соединения в сети Cloudflare. Следующее сообщение снова запускает экземпляр и вызывает обработчик. Память процесса, включая обычные поля, теряется. Небольшие сведения о соединении можно восстановить из attachment, а долговечные данные загрузить из storage [[7]](#source-7).
 
-Далее: [хранение и восстановление](Durable-Objects-Storage.md), [конкурентность и гарантии](Durable-Objects-Coordination.md).
+Далее: [хранение и восстановление](https://github.com/duro-d/duro/wiki/Durable-Objects-Storage), [конкурентность и гарантии](https://github.com/duro-d/duro/wiki/Durable-Objects-Coordination).
 
 ## Литература
 

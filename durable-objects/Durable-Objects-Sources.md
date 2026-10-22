@@ -57,7 +57,7 @@ Pai предлагает объект на комнату и WebSocket для о
 - Transactional outbox согласует запись в БД с отправкой сообщения во внешнюю систему [[27]](#source-27).
 - DO можно сочетать с SQL-БД, KV, object storage и очередями [[28]](#source-28).
 
-Вернуться к [обзору Durable Objects](Durable-Objects.md).
+Вернуться к [обзору Durable Objects](https://github.com/duro-d/duro/wiki/Durable-Objects).
 
 ## Литература
 
