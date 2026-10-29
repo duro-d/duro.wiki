@@ -16,10 +16,10 @@
 
 | Команда | Что проверяет и меняет метод объекта |
 | --- | --- |
-| `AddExpense` | Добавляет позицию с новым ID, если итог укладывается в бюджет |
-| `ReplaceExpensePrice` | Меняет сумму существующей позиции с проверкой бюджета |
-| `RemoveExpense` | Удаляет указанную позицию |
-| `SetBudget` | Меняет лимит, если он покрывает сохранённые расходы |
+| `addExpense` | Добавляет позицию с новым ID, если итог укладывается в бюджет |
+| `replaceExpensePrice` | Меняет сумму существующей позиции с проверкой бюджета |
+| `removeExpense` | Удаляет указанную позицию |
+| `setBudget` | Меняет лимит, если он покрывает сохранённые расходы |
 
 Приложение определяет эти правила. Duro организует исполнение метода, фиксацию данных и истории, обработку повторов и доступ к версиям.
 
@@ -46,39 +46,40 @@
 Псевдокод на JavaScript показывает смысл операций. Точные сигнатуры SDK ещё не выбраны.
 
 ```javascript
-await create("TripPlan", "trip/main", {
+await duro.create({
+    object_id: "trip/main", type: "TripPlan", code_version: "1",
     input: { budget: 1000 }, request_id: "create-main",
 });
 // → revision=0
 
-await invoke("trip/main", AddExpense("train", 200), {
-    request_id: "add-train", expected_revision: 0,
+await duro.invoke("trip/main", "addExpense", { id: "train", amount: 200 }, {
+    request_id: "add-train",
 });
 // → revision=1
 
-await invoke("trip/main", AddExpense("hotel", 500), {
-    request_id: "add-hotel", expected_revision: 1,
+await duro.invoke("trip/main", "addExpense", { id: "hotel", amount: 500 }, {
+    request_id: "add-hotel",
 });
 // → revision=2
 
-await fork({
+await duro.fork({
     source_object_id: "trip/main", source_revision: 2,
     target_object_id: "trip/alternate", request_id: "fork-alternate",
 });
 // → object_id="trip/alternate", revision=0
 
-await invoke("trip/main", AddExpense("activity", 100), {
-    request_id: "main-activity", expected_revision: 2,
+await duro.invoke("trip/main", "addExpense", { id: "activity", amount: 100 }, {
+    request_id: "main-activity",
 });
 // → revision=3
 
-await invoke("trip/alternate", ReplaceExpensePrice("hotel", 350), {
-    request_id: "alternate-hotel", expected_revision: 0,
+await duro.invoke("trip/alternate", "replaceExpensePrice", { id: "hotel", amount: 350 }, {
+    request_id: "alternate-hotel",
 });
 // → revision=1
 
-await invoke("trip/alternate", AddExpense("activity", 100), {
-    request_id: "alternate-activity", expected_revision: 1,
+await duro.invoke("trip/alternate", "addExpense", { id: "activity", amount: 100 }, {
+    request_id: "alternate-activity",
 });
 // → revision=2
 ```
