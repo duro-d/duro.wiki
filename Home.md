@@ -6,3 +6,7 @@
 
 - [Vision](https://github.com/duro-d/duro/wiki/Vision)
 - [Концепции](https://github.com/duro-d/duro/wiki/Concepts)
+- [Требования и границы MVP](https://github.com/duro-d/duro/wiki/Requirements)
+  - [Функциональные требования](https://github.com/duro-d/duro/wiki/Functional-Requirements)
+  - [Нефункциональные требования](https://github.com/duro-d/duro/wiki/Nonfunctional-Requirements)
+  - [Use Cases](https://github.com/duro-d/duro/wiki/Use-Cases)
