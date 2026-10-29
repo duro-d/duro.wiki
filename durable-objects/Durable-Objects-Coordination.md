@@ -132,7 +132,7 @@ Cloudflare рекомендует повторять ошибки с `.retryable
 
 <a id="source-1"></a>
 
-[1] Kenton Varda. [Durable Objects: Easy, Fast, Correct — Choose three](https://blog.cloudflare.com/durable-objects-easy-fast-correct-choose-three/). Cloudflare Blog, 3 августа 2021 года.
+[1] Kenton Varda. [Durable Objects: Easy, Fast, Correct – Choose three](https://blog.cloudflare.com/durable-objects-easy-fast-correct-choose-three/). Cloudflare Blog, 3 августа 2021 года.
 
 <a id="source-2"></a>
 

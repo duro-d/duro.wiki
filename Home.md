@@ -1,6 +1,6 @@
 # Duro
 
-[Cloudflare Durable Objects](https://github.com/duro-d/duro/wiki/Durable-Objects) — база знаний об исходной модели Durable Objects: что это такое, как устроены объекты, где они полезны и какие задачи остаются приложению. Начать знакомство с идеями Duro можно с этого раздела.
+[Cloudflare Durable Objects](https://github.com/duro-d/duro/wiki/Durable-Objects) – база знаний об исходной модели Durable Objects: что это такое, как устроены объекты, где они полезны и какие задачи остаются приложению. Начать знакомство с идеями Duro можно с этого раздела.
 
 ## Проект Duro
 

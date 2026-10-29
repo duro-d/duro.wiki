@@ -86,7 +86,7 @@ Sunil Pai, создатель PartyKit, объясняет stateful serverless �
 
 <a id="source-3"></a>
 
-[3] Matt Alonso, Greg McKeon. [Durable Objects Alarms — a wake-up call for your applications](https://blog.cloudflare.com/durable-objects-alarms/). Cloudflare Blog, 11 мая 2022 года.
+[3] Matt Alonso, Greg McKeon. [Durable Objects Alarms – a wake-up call for your applications](https://blog.cloudflare.com/durable-objects-alarms/). Cloudflare Blog, 11 мая 2022 года.
 
 <a id="source-4"></a>
 
