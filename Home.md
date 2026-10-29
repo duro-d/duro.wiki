@@ -8,8 +8,3 @@
 
 - [Vision](https://github.com/duro-d/duro/wiki/Vision)
 - [Концепции](https://github.com/duro-d/duro/wiki/Concepts)
-- Гарантии и ограничения
-- Архитектура
-- Руководства
-- Справочник
-- Примеры
