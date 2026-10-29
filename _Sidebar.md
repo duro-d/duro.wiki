@@ -1,5 +1,5 @@
 - [Главная](https://github.com/duro-d/duro/wiki)
-- [Durable Objects](https://github.com/duro-d/duro/wiki/Durable-Objects)
+- [Cloudflare Durable Objects](https://github.com/duro-d/duro/wiki/Durable-Objects)
   - [Модель и жизненный цикл](https://github.com/duro-d/duro/wiki/Durable-Objects-Model)
   - [Хранение и восстановление](https://github.com/duro-d/duro/wiki/Durable-Objects-Storage)
   - [Конкурентность и гарантии](https://github.com/duro-d/duro/wiki/Durable-Objects-Coordination)
@@ -16,8 +16,3 @@
   - [Исполнение и восстановление](https://github.com/duro-d/duro/wiki/Concepts-Execution)
   - [Пример: план поездки](https://github.com/duro-d/duro/wiki/Concepts-Trip)
   - [Альтернативы и проверка гипотезы](https://github.com/duro-d/duro/wiki/Concepts-Alternatives)
-- Гарантии и ограничения
-- Архитектура
-- Руководства
-- Справочник
-- Примеры
