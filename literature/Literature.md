@@ -10,7 +10,7 @@
 
 | Страница | Работа | Что даёт Duro |
 | --- | --- | --- |
-| [Durable Functions](https://github.com/duro-d/duro/wiki/Literature-Durable-Functions) – главный источник | Burckhardt и др., OOPSLA 2021 | Семантика восстановления по истории без повторных внешних действий; устройство фиксации и её доказанные гарантии |
+| [Durable Functions](https://github.com/duro-d/duro/wiki/Literature-Durable-Functions) – главный источник | Burckhardt и др., OOPSLA 2021 | Атомарная фиксация, повторы и границы гарантий; различие восстановления исполнения и данных |
 | [Персистентные структуры данных](https://github.com/duro-d/duro/wiki/Literature-Persistent-Structures) | Driscoll и др., JCSS 1989 | Цена хранения версий; различие частичной, полной и сливающей персистентности |
 | [TARDiS](https://github.com/duro-d/duro/wiki/Literature-TARDiS) | Crooks и др., SIGMOD 2016 | Ветка как понятие хранилища и минимальные сведения для слияния |
 | [Eg-walker](https://github.com/duro-d/duro/wiki/Literature-Eg-Walker) | Gentle, Kleppmann, EuroSys 2025 | Граф событий как единственное долговечное представление реплики |
