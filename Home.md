@@ -11,3 +11,4 @@
   - [Функциональные требования](https://github.com/duro-d/duro/wiki/Functional-Requirements)
   - [Нефункциональные требования](https://github.com/duro-d/duro/wiki/Nonfunctional-Requirements)
   - [Use Cases](https://github.com/duro-d/duro/wiki/Use-Cases)
+- [Научная литература](https://github.com/duro-d/duro/wiki/Literature)
