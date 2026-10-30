@@ -1,5 +1,6 @@
 - [Главная](https://github.com/duro-d/duro/wiki)
 - [Vision](https://github.com/duro-d/duro/wiki/Vision)
+- [Архитектура MVP](https://github.com/duro-d/duro/wiki/Architecture-MVP)
 - [Требования и границы MVP](https://github.com/duro-d/duro/wiki/Requirements)
   - [Функциональные требования](https://github.com/duro-d/duro/wiki/Functional-Requirements)
   - [Нефункциональные требования](https://github.com/duro-d/duro/wiki/Nonfunctional-Requirements)

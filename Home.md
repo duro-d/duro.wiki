@@ -5,6 +5,7 @@
 ## Проект Duro
 
 - [Vision](https://github.com/duro-d/duro/wiki/Vision)
+- [Архитектура MVP](https://github.com/duro-d/duro/wiki/Architecture-MVP)
 - [Cloudflare Durable Objects](https://github.com/duro-d/duro/wiki/Durable-Objects)
 - [Концепции Duro](https://github.com/duro-d/duro/wiki/Concepts)
 - [Требования и границы MVP](https://github.com/duro-d/duro/wiki/Requirements)
