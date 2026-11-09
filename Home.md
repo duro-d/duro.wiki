@@ -6,6 +6,7 @@ Duro – распределённая платформа долговечных 
 
 ## С чего начать
 
+- [Модель объекта](https://github.com/duro-d/duro/wiki/Concepts-Object) – определение объекта, его состояние, методы и ограничения MVP.
 - [Vision](https://github.com/duro-d/duro/wiki/Vision) – продукт, сценарии и направление исследования.
 - [Технические решения MVP](https://github.com/duro-d/duro/wiki/Technical-Decisions) – Rust, V8, JavaScript, Storage API, БД и границы реализации.
 - [Архитектура MVP](https://github.com/duro-d/duro/wiki/Architecture-MVP) – три модуля, вызов, фиксация и восстановление.
