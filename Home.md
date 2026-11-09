@@ -10,6 +10,7 @@ Duro – распределённая платформа долговечных 
 - [Vision](https://github.com/duro-d/duro/wiki/Vision) – продукт, сценарии и направление исследования.
 - [Технические решения MVP](https://github.com/duro-d/duro/wiki/Technical-Decisions) – Rust, V8, JavaScript, Storage API, БД и границы реализации.
 - [Архитектура MVP](https://github.com/duro-d/duro/wiki/Architecture-MVP) – три модуля, вызов, фиксация и восстановление.
+- [План разработки и RFC](https://github.com/duro-d/duro/wiki/Development-Plan) – эпики модулей, требования к RFC, контракты и зависимости.
 - [Требования](https://github.com/duro-d/duro/wiki/Requirements) – обязательный объём и приёмка.
 - [Концепции](https://github.com/duro-d/duro/wiki/Concepts)
 - [Пользовательские сценарии](https://github.com/duro-d/duro/wiki/Use-Cases)

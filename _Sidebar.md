@@ -2,6 +2,7 @@
 - [Vision](https://github.com/duro-d/duro/wiki/Vision)
 - [Технические решения MVP](https://github.com/duro-d/duro/wiki/Technical-Decisions)
 - [Архитектура MVP](https://github.com/duro-d/duro/wiki/Architecture-MVP)
+- [План разработки и RFC](https://github.com/duro-d/duro/wiki/Development-Plan)
 - [Требования](https://github.com/duro-d/duro/wiki/Requirements)
   - [Функциональные](https://github.com/duro-d/duro/wiki/Functional-Requirements)
   - [Нефункциональные](https://github.com/duro-d/duro/wiki/Nonfunctional-Requirements)
